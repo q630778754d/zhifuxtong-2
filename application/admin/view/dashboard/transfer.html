@@ -1,0 +1,59 @@
+<div class="row">
+    <div class="col-md-5">
+      <div class="box box-success">
+        <div class="box-header with-border">
+          <h3 class="box-title" style="font-size: 15px;">微信/支付宝 企业付款</h3>
+        </div>
+        <div class="box-body">
+          <form id="transfer-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+            <div class="form-group">
+                <label for="content" class="control-label col-xs-12 col-sm-2">转账类型:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <div class="radio">
+                      <label for="row[type]-wx">
+                        <input id="row[type]-wx" checked="checked" name="row[type]" type="radio" value="wx"> 微信
+                      </label> 
+                      <label for="row[type]-ali">
+                        <input id="row[type]-ali" name="row[type]" type="radio" value="ali"> 支付宝
+                      </label>
+                      <label for="row[type]-qq">
+                        <input id="row[type]-qq" name="row[type]" type="radio" value="qq"> QQ
+                      </label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2" id="account">OpenID:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <input id="c-account" data-rule="required" class="form-control" name="row[account]" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2" id="realname">真实姓名:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <input id="c-realname" class="form-control" name="row[realname]" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">转账金额:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <input id="c-money" data-rule="required" class="form-control" name="row[money]" type="number">
+                </div>
+            </div>
+            <div class="form-group" style="display: none;">
+                <label class="control-label col-xs-12 col-sm-2"></label>
+                <div class="col-xs-12 col-sm-8" id="content_tip">
+                </div>
+            </div>
+            <div class="form-group layer-footer">
+                <label class="control-label col-xs-12 col-sm-3"></label>
+                <div class="col-xs-12 col-sm-8">
+                    <button type="submit" class="btn btn-success btn-embossed disabled">{:__('OK')}</button>
+                    <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+                </div>
+            </div>
+        </form>
+        </div>
+      </div>
+    </div>
+</div>

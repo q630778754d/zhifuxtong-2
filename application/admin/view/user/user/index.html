@@ -1,0 +1,32 @@
+<div class="panel panel-default panel-intro">
+    {:build_heading()}
+
+    <div class="panel-body">
+        <div id="myTabContent" class="tab-content">
+            <div class="tab-pane fade active in" id="one">
+                <div class="widget-body no-padding">
+                    <div id="toolbar" class="toolbar">
+                        {:build_toolbar('refresh,add,edit,del')}
+                        <div class="dropdown btn-group">
+                            <a class="btn btn-primary btn-more dropdown-toggl" data-toggle="dropdown"><i class="fa fa-cog"></i> {:__('More')}</a>
+                            <ul class="dropdown-menu text-left" role="menu">
+                                <li><a class="btn btn-link btn-ajax" href="{:request()->domain()}/admin/user/user/exc?type=1&action=withdraw">{:__('全部开启提现')}</a></li>
+
+                                <li><a class="btn btn-link btn-ajax" href="{:request()->domain()}/admin/user/user/exc?type=0&action=withdraw">{:__('全部关闭提现')}</a></li>
+
+                            </ul>
+                        </div>
+                        <a href="javascript:;" class="btn btn-warning btn-daili"><i class="fa fa-list"></i> 代理列表</a>
+                        <a href="javascript:;" class="btn btn-danger btn-no"><i class="fa fa-list"></i> 一小时内无订单用户</a>
+                    </div>
+                    <table id="table" class="table table-striped table-bordered table-hover" 
+                           data-operate-edit="{:$auth->check('user/user/edit')}" 
+                           data-operate-del="{:$auth->check('user/user/del')}" 
+                           width="100%">
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

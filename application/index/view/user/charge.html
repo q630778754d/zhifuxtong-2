@@ -1,0 +1,25 @@
+<div class="row">
+  <div class="col-sm-3">
+  </div>
+  <div class="col-sm-6">
+    <div class="widget">
+        <div class="widget-title">
+            <h3>模式选择</h3>
+        </div>
+        <div class="task-graph panel-body">
+          <div class="alert alert-success">
+            这是一个新类型自定义模式：<br>{if request()->isMobile()}<br>{/if}
+            余额扣费 (传统模式)：用户支付了一元订单 假如扣除你0.1元费率 你将有手续费差 用户无任何差【通俗说就是：手续费自己出】<br>{if request()->isMobile()}<br>{/if}
+            订单加费 (奸商模式)：用户支付了一元订单 假如有0.1费率 即用户支付1.1元 用户将有金额增加 你无任何手续费【通俗说就是：手续费用户出，自己无手续费】
+          </div>
+          <form class="" method="post" action="/api/user/charge">
+            <div class="form-group">
+                <div class="input-group" style="margin-bottom: 0px;"><span class="input-group-addon"><span class="fa fa-cog"></span></span>
+              <select class="form-control" name="charge" data-rule="required" style="font-size: 18px;">
+                <option value="0" {if condition="$user.charge eq 0"} selected="selected" {/if}>余额扣费</option>
+                <option value="1" {if condition="$user.charge eq 1"} selected="selected" {/if}>订单加费</option>
+              </select>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-bottom: 0px;border-radius: 0px;">确认设置</button>
+          </form>
+    </div>
+</div>

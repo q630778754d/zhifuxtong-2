@@ -1,0 +1,104 @@
+<form id="edit-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">通道:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div class="radio">
+            {foreach name="typeList" item="vo"}
+            <label for="row[type]-{$key}"><input id="row[type]-{$key}" name="row[type]" type="radio" value="{$key}" {in name="key" value="$row.type"}checked{/in} /> {$vo}</label> 
+            {/foreach}
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">类型:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div class="radio">
+            <label for="row[config][type]-auth"><input id="row[config][type]-auth" name="row[config][type]" type="radio" value="auth" {if condition="$type eq 'auth'"}checked="checked"{/if}/> 官方通道</label> 
+            {if defined('EASY_PAY') && EASY_PAY}
+            <label for="row[config][type]-easy"><input id="row[config][type]-easy" name="row[config][type]" type="radio" value="easy" {if condition="$type eq 'easy'"}checked="checked"{/if} /> 易支付</label> 
+            {/if} 
+            {if defined('XUNFEI_PAY') && XUNFEI_PAY}
+            <label for="row[config][type]-mayi"><input id="row[config][type]-mayi" name="row[config][type]" type="radio" value="mayi" {if condition="$type eq 'mayi'"}checked="checked"{/if}/> 讯飞支付</label> 
+            {/if} 
+            {if defined('HZ_PAY') && HZ_PAY}
+            <label for="row[config][type]-hz"><input id="row[config][type]-hz" name="row[config][type]" type="radio" value="hz" {if condition="$type eq 'hz'"}checked="checked"{/if}/> 互众支付</label> 
+            {/if} 
+            {if defined('YC_PAY') && YC_PAY}
+            <label for="row[config][type]-yc"><input id="row[config][type]-yc" name="row[config][type]" type="radio" value="yc" {if condition="$type eq 'yc'"}checked="checked"{/if}/> 优畅支付</label> 
+            {/if} 
+              {if defined('QQDO_PAY') && QQDO_PAY}
+            <label for="row[config][type]-qqdo"><input id="row[config][type]-qqdo" name="row[config][type]" type="radio" value="qqdo" {if condition="$type eq 'qqdo'"}checked="checked"{/if}/> QQD0</label> 
+            {/if} 
+             <label for="row[config][type]-xw"><input id="row[config][type]-xw" name="row[config][type]" type="radio" value="xw" {if condition="$type eq 'xw'"}checked="checked"{/if}/> xw</label> 
+             <label for="row[config][type]-adapay"><input id="row[config][type]-adapay" name="row[config][type]" type="radio" value="adapay" {if condition="$type eq 'adapay'"}checked="checked"{/if}/> adapay</label> 
+             <label for="row[config][type]-ppt"><input id="row[config][type]-ppt" name="row[config][type]" type="radio" value="ppt" {if condition="$type eq 'ppt'"}checked="checked"{/if}/> ppt</label> 
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">状态:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div class="radio">
+            {foreach name="statusList" item="vo"}
+            <label for="row[status]-{$key}"><input id="row[status]-{$key}" name="row[status]" type="radio" value="{$key}" {in name="key" value="$row.status"}checked{/in} /> {$vo}</label> 
+            {/foreach}
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Title')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-title" data-rule="required" class="form-control" name="row[title]" type="text" value="{$row.title}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Max')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-max" data-rule="required" class="form-control" name="row[max]" type="text" value="{$row.max}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Min')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-min" data-rule="required" class="form-control" name="row[min]" type="text" value="{$row.min}">
+        </div>
+    </div>
+    <hr>
+    <div class="config">
+        
+    </div>
+    <div class="wx_pem" style="display: none">
+        <div class="form-group">
+            <label class="control-label col-xs-12 col-sm-2">{:__('Cert证书Pem')}:</label>
+            <div class="col-xs-12 col-sm-8">
+                <div class="input-group">
+                    <input id="c-apiclient_cert" data-rule="" class="form-control" size="50" name="row[config][apiclient_cert]" type="text" value="{:isset($way_config.apiclient_cert)?$way_config.apiclient_cert:''}">
+                    <div class="input-group-addon no-border no-padding">
+                        <span><button type="button" id="plupload-apiclient_cert" class="btn btn-danger plupload" data-input-id="c-apiclient_cert" data-mimetype="pem" data-multiple="false" data-preview-id="p-apiclient_cert"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                    </div>
+                    <span class="msg-box n-right" for="c-apiclient_cert"></span>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-xs-12 col-sm-2">{:__('Key证书Pem')}:</label>
+            <div class="col-xs-12 col-sm-8">
+                <div class="input-group">
+                    <input id="c-apiclient_key" data-rule="" class="form-control" size="50" name="row[config][apiclient_key]" type="text" value="{:isset($way_config.apiclient_key)?$way_config.apiclient_key:''}">
+                    <div class="input-group-addon no-border no-padding">
+                        <span><button type="button" id="plupload-apiclient_key" class="btn btn-danger plupload" data-input-id="c-apiclient_key" data-mimetype="pem" data-multiple="false" data-preview-id="p-apiclient_key"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                    </div>
+                    <span class="msg-box n-right" for="c-apiclient_key"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-success btn-embossed disabled">{:__('OK')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>

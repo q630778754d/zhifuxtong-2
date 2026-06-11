@@ -1,0 +1,46 @@
+<form id="trash-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+                <div class="alert alert-warning">请慎重！</div>
+            </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">选择时间:</label>
+        <div class="col-xs-12 col-sm-8">
+                <div class="input-group" style="margin-bottom: 0px;"><span class="input-group-addon"><span class="glyphicon glyphicon-calendar"></span></span>
+        <input type="date" class="form-control input-inline " data-rule="required" name="startDate" value="{:empty(input('startDate')) ? date('Y-m-d',strtotime('-3 Month',time())) : input('startDate')}"  id="datepicker" >
+            <span class="input-group-addon">至</span>
+        <input type="date" class="form-control input-inline " data-rule="required" name="endDate" id="datepicker2" value="{:empty(input('endDate')) ? date('Y-m-d',strtotime('-3 Days',time())) : input('endDate')}">
+                </div>
+            </div>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">选择状态:</label>
+        <div class="col-xs-12 col-sm-8">
+            <select class="form-control" name="status" data-rule="">
+                <option value="">全部</option>
+                <option value="0">未支付</option>
+                <option value="1">已支付</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">选择类型:</label>
+        <div class="col-xs-12 col-sm-8">
+            <select class="form-control" name="freeze" data-rule="">
+                <option value=""> 全部</option>
+                <option value="1">冻结</option>
+                <option value="0">未冻结</option>
+            </select>
+        </div>
+    </div>
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-danger btn-embossed disabled">{:__('确认删除')}</button>
+        </div>
+    </div>
+</form>

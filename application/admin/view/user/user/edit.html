@@ -1,0 +1,332 @@
+<form id="edit-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+    <div class="form-group">
+        <label for="content" class="control-label col-xs-12 col-sm-2">{:__('QQ钱包')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            {:build_radios('row[qqpay]', ['1'=>__('开启'), '0'=>__('关闭')], $row['qqpay'])}
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('通道分配')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-qqpay_way" data-rule="" data-order-by="sort" data-multiple="true" data-field="title" data-source="pay/way/index" class="form-control selectpage" name="row[qqpay_way]" type="text" value="{$row.qqpay_way}" placeholder="不填则随机所有开启状态通道" data-params='{"custom[type]":"qqpay"}'>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="content" class="control-label col-xs-12 col-sm-2">{:__('支付宝')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            {:build_radios('row[alipay]', ['1'=>__('开启'), '0'=>__('关闭')], $row['alipay'])}
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('通道分配')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-alipay_way" data-rule="" data-order-by="id" data-multiple="true" data-field="title" data-source="pay/way/index" class="form-control selectpage" name="row[alipay_way]" type="text" value="{$row.alipay_way}" placeholder="不填则随机所有开启状态通道" data-params='{"custom[type]":"alipay"}'>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="content" class="control-label col-xs-12 col-sm-2">{:__('微信')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            {:build_radios('row[wxpay]', ['1'=>__('开启'), '0'=>__('关闭')], $row['wxpay'])}
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('通道分配')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-wxpay_way" data-rule="" data-order-by="id" data-multiple="true" data-field="title" data-source="pay/way/index" class="form-control selectpage" name="row[wxpay_way]" type="text" value="{$row.wxpay_way}" placeholder="不填则随机所有开启状态通道" data-params='{"custom[type]":"wxpay"}'>
+        </div>
+    </div>
+    <hr>
+    <div class="form-group" style="display: none">
+        <label for="c-group_id" class="control-label col-xs-12 col-sm-2">{:__('Group')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            {$groupList}
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-username" class="control-label col-xs-12 col-sm-2">{:__('Username')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-username" data-rule="required" class="form-control" name="row[username]" type="text" value="{$row.username}">
+        </div>
+    </div>
+    <div class="form-group" style="display: none">
+        <label for="c-nickname" class="control-label col-xs-12 col-sm-2">{:__('Nickname')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-nickname" class="form-control" name="row[nickname]" type="text" value="{$row.nickname}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-password" class="control-label col-xs-12 col-sm-2">{:__('Password')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-password" data-rule="" class="form-control" name="row[password]" type="text" value="" placeholder="{:__('Leave password blank if dont want to change')}" autocomplete="new-password" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-email" class="control-label col-xs-12 col-sm-2">{:__('Email')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-email" data-rule="" class="form-control" name="row[email]" type="text" value="{$row.email}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-mobile" class="control-label col-xs-12 col-sm-2">{:__('Mobile')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-mobile" data-rule="" class="form-control" name="row[mobile]" type="text" value="{$row.mobile}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-qq" class="control-label col-xs-12 col-sm-2">{:__('QQ')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-qq" data-rule="" class="form-control" name="row[qq]" type="text" value="{$row.qq}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-money" class="control-label col-xs-12 col-sm-2">账户余额:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-money" data-rule="" class="form-control" name="row[money]" type="text" value="{$row.money}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-freeze_money" class="control-label col-xs-12 col-sm-2">账户冻结余额:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-freeze_money" data-rule="" class="form-control" name="row[freeze_money]" type="text" value="{$row.freeze_money}">
+        </div>
+    </div>
+    <hr>
+    <div class="form-group">
+        <label for="c-api_id" class="control-label col-xs-12 col-sm-2">{:__('Api_id')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-api_id" data-rule="" class="form-control" name="row[api_id]" type="text" value="{$row.api_id}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-api_key" class="control-label col-xs-12 col-sm-2">{:__('Api_key')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-api_key" data-rule="" class="form-control" name="row[api_key]" type="text" value="{$row.api_key}">
+        </div>
+    </div>
+    <hr>
+    <div class="form-group">
+        <label for="c-random_b" class="control-label col-xs-12 col-sm-2">{:__('满多少随机')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-random_b" data-rule="" class="form-control" name="row[random_b]" type="number" placeholder="订单满多少随机增加金额,留空不随机增加金额" value="{$row.random_b}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-random" class="control-label col-xs-12 col-sm-2">{:__('随机金额')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-random" data-rule="" class="form-control" name="row[random]" type="text" placeholder="格式：1-9,订单随机增加金额,留空不随机增加金额" value="{$row.random}">
+        </div>
+    </div>
+    <hr>
+    <div class="form-group">
+        <label for="content" class="control-label col-xs-12 col-sm-2">{:__('自动下发')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            {:build_radios('row[auto_transfer]', ['1'=>__('开启'), '0'=>__('关闭')], $row['auto_transfer'])}
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-auto_transfer_money" class="control-label col-xs-12 col-sm-2">{:__('余额满多少启用')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-auto_transfer_money" data-rule="" class="form-control" name="row[auto_transfer_money]" type="text" placeholder="例如：10" value="{$row.auto_transfer_money}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-auto_transfer_percent" class="control-label col-xs-12 col-sm-2">{:__('手续费设置')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-auto_transfer_percent" data-rule="" class="form-control" name="row[auto_transfer_percent]" type="text" placeholder="固定金额 例如：1" value="{$row.auto_transfer_percent}">
+        </div>
+    </div>
+    <hr>
+    <div class="form-group">
+        <label for="c-withdraw_name" class="control-label col-xs-12 col-sm-2">收款名字:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-withdraw_name" data-rule="" class="form-control" name="row[withdraw_name]" type="text" value="{$row.withdraw_name}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-withdraw_type" class="control-label col-xs-12 col-sm-2">收款方式:</label>
+        <div class="col-xs-12 col-sm-4">
+            <select id="c-withdraw_type" class="form-control" name="row[withdraw_type]">
+                <option value="QQ钱包" {if condition="$row.withdraw_type eq 'QQ钱包'"} selected="selected" {/if}>QQ钱包</option>
+                <option value="微信" {if condition="$row.withdraw_type eq '微信'"} selected="selected" {/if}>微信</option>
+                <option value="支付宝" {if condition="$row.withdraw_type eq '支付宝'"} selected="selected" {/if}>支付宝</option>
+                <option value="银行卡" {if condition="$row.withdraw_type eq '银行卡'"} selected="selected" {/if}>银行卡</option>
+            </select>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-withdraw_account" class="control-label col-xs-12 col-sm-2">收款账号:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-withdraw_account" data-rule="" class="form-control" name="row[withdraw_account]" type="text" value="{$row.withdraw_account}">
+        </div>
+    </div>
+    <div class="yh">
+    <div class="form-group">
+        <label for="c-withdraw_yh" class="control-label col-xs-12 col-sm-2">开户银行:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-withdraw_yh" data-rule="" class="form-control" name="row[withdraw_yh]" type="text" value="{$row.withdraw_yh}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-withdraw_h" class="control-label col-xs-12 col-sm-2">开户行:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-withdraw_h" data-rule="" class="form-control" name="row[withdraw_h]" type="text" value="{$row.withdraw_h}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-withdraw_sf" class="control-label col-xs-12 col-sm-2">所属省份:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-withdraw_sf" data-rule="" class="form-control" name="row[withdraw_sf]" type="text" value="{$row.withdraw_sf}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-withdraw_s" class="control-label col-xs-12 col-sm-2">所属市:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-withdraw_s" data-rule="" class="form-control" name="row[withdraw_s]" type="text" value="{$row.withdraw_s}">
+        </div>
+    </div>
+    </div>
+
+    <hr>
+    <div class="form-group">
+        <label for="c-qqpay_rate" class="control-label col-xs-12 col-sm-2">QQ费率:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-qqpay_rate" data-rule="" class="form-control" name="row[qqpay_rate]" type="text" value="{$row.qqpay_rate}" placeholder="不设置为默认费率">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-alipay_rate" class="control-label col-xs-12 col-sm-2">支付宝费率:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-alipay_rate" data-rule="" class="form-control" name="row[alipay_rate]" type="text" value="{$row.alipay_rate}" placeholder="不设置为默认费率">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-wxpay_rate" class="control-label col-xs-12 col-sm-2">微信费率:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-wxpay_rate" data-rule="" class="form-control" name="row[wxpay_rate]" type="text" value="{$row.wxpay_rate}" placeholder="不设置为默认费率">
+        </div>
+    </div>
+    <hr>
+    <div class="form-group" style="display: none">
+        <label for="c-avatar" class="control-label col-xs-12 col-sm-2">{:__('Avatar')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div class="input-group">
+                <input id="c-avatar" data-rule="" class="form-control" size="50" name="row[avatar]" type="text" value="{$row.avatar}">
+                <div class="input-group-addon no-border no-padding">
+                    <span><button type="button" id="plupload-avatar" class="btn btn-danger plupload" data-input-id="c-avatar" data-mimetype="image/gif,image/jpeg,image/png,image/jpg,image/bmp" data-multiple="false" data-preview-id="p-avatar"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                    <span><button type="button" id="fachoose-avatar" class="btn btn-primary fachoose" data-input-id="c-avatar" data-mimetype="image/*" data-multiple="false"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                </div>
+                <span class="msg-box n-right" for="c-avatar"></span>
+            </div>
+            <ul class="row list-inline plupload-preview" id="p-avatar"></ul>
+        </div>
+    </div>
+    <div class="form-group" style="display: none" >
+        <label for="c-level" class="control-label col-xs-12 col-sm-2">{:__('Level')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-level" data-rule="" class="form-control" name="row[level]" type="number" value="{$row.level}">
+        </div>
+    </div>
+    <div class="form-group" style="display: none">
+        <label for="c-gender" class="control-label col-xs-12 col-sm-2">{:__('Gender')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            {:build_radios('row[gender]', ['1'=>__('Male'), '0'=>__('Female')], $row['gender'])}
+        </div>
+    </div>
+    <div class="form-group" style="display: none">
+        <label for="c-birthday" class="control-label col-xs-12 col-sm-2">{:__('Birthday')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-birthday" data-rule="" class="form-control datetimepicker" data-date-format="YYYY-MM-DD" data-use-current="true" name="row[birthday]" type="text" value="{$row.birthday}">
+        </div>
+    </div>
+    <div class="form-group" style="display: none">
+        <label for="c-bio" class="control-label col-xs-12 col-sm-2">{:__('Bio')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-bio" data-rule="" class="form-control" name="row[bio]" type="text" value="{$row.bio}">
+        </div>
+    </div>
+    <div class="form-group" style="display: none">
+        <label for="c-score" class="control-label col-xs-12 col-sm-2">{:__('Score')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-score" data-rule="" class="form-control" name="row[score]" type="number" value="{$row.score}">
+        </div>
+    </div>
+    <div class="form-group" style="display: none">
+        <label for="c-successions" class="control-label col-xs-12 col-sm-2">{:__('Successions')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-successions" data-rule="" class="form-control" name="row[successions]" type="number" value="{$row.successions}">
+        </div>
+    </div>
+    <div class="form-group" style="display: none">
+        <label for="c-maxsuccessions" class="control-label col-xs-12 col-sm-2">{:__('Maxsuccessions')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-maxsuccessions" data-rule="" class="form-control" name="row[maxsuccessions]" type="number" value="{$row.maxsuccessions}">
+        </div>
+    </div>
+    <div class="form-group" style="display: none">
+        <label for="c-prevtime" class="control-label col-xs-12 col-sm-2">{:__('Prevtime')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-prevtime" data-rule="" class="form-control datetimepicker" data-date-format="YYYY-MM-DD HH:mm:ss" data-use-current="true" name="row[prevtime]" type="text" value="{$row.prevtime|datetime}">
+        </div>
+    </div>
+    <div class="form-group" style="display: none">
+        <label for="c-logintime" class="control-label col-xs-12 col-sm-2">{:__('Logintime')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-logintime" data-rule="" class="form-control datetimepicker" data-date-format="YYYY-MM-DD HH:mm:ss" data-use-current="true" name="row[logintime]" type="text" value="{$row.logintime|datetime}">
+        </div>
+    </div>
+    <div class="form-group" style="display: none">
+        <label for="c-loginip" class="control-label col-xs-12 col-sm-2">{:__('Loginip')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-loginip" data-rule="" class="form-control" name="row[loginip]" type="text" value="{$row.loginip}">
+        </div>
+    </div>
+    <div class="form-group" style="display: none">
+        <label for="c-loginfailure" class="control-label col-xs-12 col-sm-2">{:__('Loginfailure')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-loginfailure" data-rule="" class="form-control" name="row[loginfailure]" type="number" value="{$row.loginfailure}">
+        </div>
+    </div>
+    <div class="form-group" style="display: none">
+        <label for="c-joinip" class="control-label col-xs-12 col-sm-2">{:__('Joinip')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-joinip" data-rule="" class="form-control" name="row[joinip]" type="text" value="{$row.joinip}">
+        </div>
+    </div>
+    <div class="form-group" style="display: none">
+        <label for="c-jointime" class="control-label col-xs-12 col-sm-2">{:__('Jointime')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-jointime" data-rule="" class="form-control datetimepicker" data-date-format="YYYY-MM-DD HH:mm:ss" data-use-current="true" name="row[jointime]" type="text" value="{$row.jointime|datetime}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="content" class="control-label col-xs-12 col-sm-2">{:__('Status')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            {:build_radios('row[status]', ['normal'=>__('Normal'), 'hidden'=>__('关闭')], $row['status'])}
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-status_content" class="control-label col-xs-12 col-sm-2">{:__('禁止登陆显示内容')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-status_content" data-rule="" class="form-control" name="row[status_content]" type="text" value="{$row.status_content}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="content" class="control-label col-xs-12 col-sm-2">{:__('提现')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            {:build_radios('row[withdraw]', ['1'=>__('开启'), '0'=>__('关闭')], $row['withdraw'])}
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="content" class="control-label col-xs-12 col-sm-2">{:__('监控订单')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            {:build_radios('row[cron_order]', ['1'=>__('开启'), '0'=>__('关闭')], $row['cron_order'])}
+        </div>
+    </div>
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-success btn-embossed disabled">{:__('OK')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>

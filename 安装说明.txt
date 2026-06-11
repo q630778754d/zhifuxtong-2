@@ -1,0 +1,15 @@
+ 
+
+1.php选用5.6最佳
+
+2.一定要禁用assert 和 eval函数
+
+3.配置application/database.php数据库信息 导入数据库：aqiyuanma.sql
+
+4.监控结算地址：域名/cron/auto?key=密钥
+
+5.thinkphp5伪静态
+
+6.设置public为运行目录 public就是根目录
+
+7.后台地址 admin.php   账号密码：admin /123456

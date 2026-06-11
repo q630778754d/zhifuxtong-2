@@ -1,0 +1,29 @@
+<div class="row">
+  <div class="col-sm-3">
+  </div>
+  <div class="col-sm-6">
+    <div class="widget">
+        <div class="widget-title">
+            <h3>绑定微信</h3>
+        </div>
+        <div class="task-graph panel-body">
+          {if condition="$user.wx_openid_b"}
+          <div class="alert alert-success">
+          您已绑定到{$site.name}公众号 如想换绑等请进入公众号操作
+            </div>
+          {else /}
+          <div class="alert alert-warning">
+            扫码绑定后可获取实时通知 每日提现信息 流水记录详情
+          </div>
+          {/if}
+           <div align="center"><img src="{$site.wx_more_code}" height="300" width="{if condition="request()->isMobile()"}100%{else /}350{/if}"></div>
+                                                             <div class="col-md-12">
+
+                                                                <div class="alert alert-danger" style="margin-bottom: 0px;">
+																
+																<a href="#" target="_blank"><font color="#ffffff">小提示：点击这里查看绑定公众号教程哦！</font></a><br>
+                                                                </div>
+
+                                                            </div>
+    </div>
+</div>

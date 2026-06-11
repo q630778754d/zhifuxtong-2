@@ -1,0 +1,137 @@
+            <div class="row">
+              {if $user.x eq 0}<div class-"alert alert-warning"><b style="color:red">当前用户不能正常使用接口！状态：审核中，请联系人工客服:800838977【搜索QQ好友搜索不到，就搜索QQ公众号，或者搜索微信公众号：风吹雨科技运营，接入人工客服；】发您的网站给客服进行审核，审核通过后才可正常使用；</b></div>{elseif $user.x eq 2}<div class-"alert alert-warning"><b style="color:red">当前用户不能正常使用接口！状态：审核失败！原因：{$user.x_b}</b></div>{/if}
+			    <div class="col-md-3 col-sm-6">
+                    <div class="widget">
+                        <div class="quick-report-widget">
+                            <span><font color="#000000">商户ID</font></span>
+                            <h4>{$user.api_id}</h4>
+                            <i class="fa fa-user skyblue-bg"></i>
+                            <h5><a href="javascript:;" onclick="layer.alert('{$user.api_key}')"><font color="#000000">查看KEY密钥</font></a></h5>
+                        </div>
+                    </div><!-- Widget -->
+                </div>
+				<div class="col-md-3 col-sm-6">
+                    <div class="widget">
+                        <div class="quick-report-widget">
+                            <span><font color="#000000">订单总数</font></span>
+                            <h4>{$orderCount}条</h4>
+                            <i class="fa fa-area-chart blue-bg"></i>
+                            <h5><font color="#000000">今日订单 : {$orderCount2}条</font></h5>
+                        </div>
+                    </div><!-- Widget -->
+                </div>
+				<div class="col-md-3 col-sm-6">
+                    <div class="widget">
+                        <div class="quick-report-widget">
+                            <span><font color="#000000">今日收入</font></span>
+                            <h4>{$todayMoney}元</h4>
+                            <i class="fa fa-clock-o red-bg"></i>
+                            <h5><font color="#000000">昨日收入 : {$yesterdayMoney}元</font></h5>
+                        </div>
+                    </div><!-- Widget -->
+                </div>
+				<div class="col-md-3 col-sm-6">
+                    <div class="widget">
+                        <div class="quick-report-widget">
+                            <span><font color="#000000">商户余额</font></span>
+                            <h4 class="number">{:round($user.money,2)}元</h4>
+                            <i class="fa fa-usd green-bg"></i>
+                            <h5><font color="#000000">已结算 : {$withdrawMoney}元</font></h5>
+                        </div>
+                    </div><!-- Widget -->
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="widget">
+                        <div class="quick-all-report">
+                            <div class="row">
+                                <div class="col-md-2" {if condition="request()->isMobile()"}style="width: 33.333%;"{/if}>
+                                    <div class="quick-all">
+                                        <i class="fa fa-qq fa-2x"></i>
+                                        <h4>{$aqq}</h4>
+                                        <p>昨日QQ</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-2" {if condition="request()->isMobile()"}style="width: 33.333%;"{/if}>
+                                    <div class="quick-all">
+                                        <i class="fa fa-weixin fa-2x"></i>
+                                        <h4>{$awx}</h4>
+                                        <p>昨日微信</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-2" {if condition="request()->isMobile()"}style="width: 33.333%;"{/if}>
+                                    <div class="quick-all">
+                                        <i class="fa fa-2x"><img src="/assets/img/alipay.png" height="30" style="border-radius:50px;"></i>
+                                        <h4>{$aali}</h4>
+                                        <p>昨日支付宝</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-2" {if condition="request()->isMobile()"}style="width: 33.333%;"{/if}>
+                                    <div class="quick-all">
+                                        <i class="fa fa-qq fa-2x" style="color: #3be3e4"></i>
+                                        <h4>{$qq}</h4>
+                                        <p>今日QQ</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-2" {if condition="request()->isMobile()"}style="width: 33.333%;"{/if}>
+                                    <div class="quick-all">
+                                        <i class="fa fa-weixin fa-2x" style="color: green"></i>
+                                        <h4>{$wx}</h4>
+                                        <p>今日微信</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-2" {if condition="request()->isMobile()"}style="width: 33.333%;"{/if}>
+                                    <div class="quick-all">
+                                        <i class="fa fa-2x"><img src="/assets/img/alipay.jpg" style="border-radius:50px;"></i>
+                                        <h4>{$ali}</h4>
+                                        <p>今日支付宝</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                  <div class="widget">
+                      
+                        <style type="text/css">
+                            .list-group {
+                              margin-bottom: 0px;
+                            }
+                        </style>
+                      <div class="support-ticket-sec" style="padding:0 0 0 0;">
+                        <!--<div class="input-group">
+                            <input class="form-control" type="text" value="商户ID：{$user.api_id}" style="border-radius: 0px" readonly="readonly">
+                            <span class="input-group-btn"><a class="btn btn-warning" id="copy-btn" data-clipboard-text="{$user.api_id}">复制</a></span>
+                        </div>
+                        <div class="input-group">
+                            <input class="form-control" type="text" value="密钥：{$user.api_key}" style="border-radius: 0px" readonly="readonly">
+                            <span class="input-group-btn"><a class="btn btn-success" id="copy-btn" data-clipboard-text="{$user.api_key}">复制</a></span>
+                        </div>-->
+                        <input class="form-control" type="text" value="通道费率：QQ钱包{$qqrate}%，微信{$wxrate}%，支付宝{$alirate}%" style="border-radius: 0px" readonly="readonly">
+                        <div class="list-group">
+                        
+                        {volist name="gg" id="vo"}
+                        	<a class="list-group-item">
+                            <span class="pull-right"></span>
+                            <em class="fa fa-fw fa-volume-up mr"></em>{$vo.value}</a>
+                        {/volist}
+                        </div>
+                        {$site.notice}
+                    </div>
+              </div>              </div>
+
+			  
+				<div class="col-md-6">
+                            <div class="widget">
+                                
+                                   {volist name="ggw" id="vo"}
+                                        <a style="border-radius:0px" href="{$vo.href}" target="_blank" class="list-group-item"><span class="pull-right"> </span><em class="fa fa-fw fa-volume-up mr"></em><font color="#FF0000">{$vo.value}<img border="0" width="32" src="/uploads/20190321/964d510402c2328d6e37e4793c6868d5.gif"></font></a>
+                                    {/volist}
+								{$site.user_right_html}
+								   </div>                         
+								</div>
+            </div>

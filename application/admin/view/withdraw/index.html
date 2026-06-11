@@ -1,0 +1,38 @@
+<div class="panel panel-default panel-intro">
+    {:build_heading()}
+
+    <div class="panel-body">
+        <div id="myTabContent" class="tab-content">
+            <div class="tab-pane fade active in" id="one">
+                <div class="widget-body no-padding">
+                    <div id="toolbar" class="toolbar">
+                        <a href="javascript:;" class="btn btn-primary btn-refresh" title="{:__('Refresh')}" ><i class="fa fa-refresh"></i> </a>
+                        <a href="javascript:;" class="btn btn-danger btn-del btn-disabled disabled {:$auth->check('withdraw/del')?'':'hide'}" title="{:__('Delete')}" ><i class="fa fa-trash"></i> {:__('Delete')}</a>
+
+                        <div class="dropdown btn-group {:$auth->check('withdraw/multi')?'':'hide'}">
+                            <a class="btn btn-primary btn-more dropdown-toggle btn-disabled disabled" data-toggle="dropdown"><i class="fa fa-cog"></i> {:__('More')}</a>
+                            <ul class="dropdown-menu text-left" role="menu">
+                                <li><a class="btn btn-link btn-multi btn-disabled disabled" href="javascript:;" data-params="status=1"><i class="fa fa-eye"></i> 设为成功</a></li>
+                                <li><a class="btn btn-link btn-multi btn-disabled disabled" href="javascript:;" data-params="status=0"><i class="fa fa-eye-slash"></i> 设为处理中</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="btn-group">
+                            <a href="javascript:;" class="btn btn-info btn-all">全部</a>
+                            <a href="javascript:;" class="btn btn-warning btn-type-1">手动</a>
+                            <a href="javascript:;" class="btn btn-success btn-type-0">自动</a>
+                            <a href="javascript:;" class="btn btn-primary btn-go">今日手动</a>
+                            <a href="javascript:;" class="btn btn-primary btn-goo">昨日手动</a>
+                        </div>
+                    </div>
+                    <table id="table" class="table table-striped table-bordered table-hover table-nowrap"
+                           data-operate-edit="{:$auth->check('withdraw/edit')}" 
+                           data-operate-del="{:$auth->check('withdraw/del')}" 
+                           width="100%">
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

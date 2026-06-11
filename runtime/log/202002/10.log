@@ -1,0 +1,128 @@
+---------------------------------------------------------------
+[ 2020-02-10T23:59:51+08:00 ] 219.232.72.240 GET azf.520818.cn/api/Pay/verify_return?money=34.32&name=%E8%B6%85%E4%BD%8E%E4%BB%B7%E5%90%8D%E7%89%87%E8%B5%9E-10%E4%B8%87%E8%B5%9E&out_trade_no=2020021023591481215&pid=1581678066&trade_no=2020021023591545060&trade_status=TRADE_SUCCESS&type=wxpay&sign=403fc86105434f05e49a312171b06cef&sign_type=MD5
+[ sql ] [ DB ] CONNECT:[ UseTime:0.000668s ] mysql:host=127.0.0.1;dbname=www_520818_cn;charset=utf8
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_pay_order` [ RunTime:0.000965s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `trade_no` = '2020021023591481215' LIMIT 1 [ RunTime:0.000384s ]
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_user` [ RunTime:0.000962s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_user` WHERE  `id` = 2 LIMIT 1 [ RunTime:0.000398s ]
+---------------------------------------------------------------
+[ 2020-02-10T23:59:51+08:00 ] 103.216.155.125 GET azf.520818.cn/api/Pay/verify_notify?money=0.12&name=%E3%80%90%E6%BC%AB%E5%AE%A2%E6%A0%88%E6%BC%AB%E7%94%BB%E7%A0%B4%E8%A7%A3%E7%89%88%E3%80%91--%E5%85%8D%E8%B4%B9%E9%80%81&out_trade_no=2020021023575595931&pid=1581678066&trade_no=2020021023575632836&trade_status=TRADE_SUCCESS&type=wxpay&sign=9f2618464aa32787828e9de41169f4f8&sign_type=MD5
+[ sql ] [ DB ] CONNECT:[ UseTime:0.000680s ] mysql:host=127.0.0.1;dbname=www_520818_cn;charset=utf8
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_pay_order` [ RunTime:0.000925s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `trade_no` = '2020021023575595931' LIMIT 1 [ RunTime:0.000385s ]
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_pay_way` [ RunTime:0.000735s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_way` WHERE  `id` = 1 LIMIT 1 [ RunTime:0.000234s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `id` = 1755  AND `status` = 0 LIMIT 1 [ RunTime:0.000317s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `id` = 1755 LIMIT 1 [ RunTime:0.000258s ]
+[ sql ] [ SQL ] UPDATE `easy_pay_order`  SET `buyer`='',`status`=1,`updatetime`=1581350390  WHERE  `id` = 1755  AND `status` = 0 [ RunTime:0.003923s ]
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_user` [ RunTime:0.000994s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_user` WHERE  `id` = 2 LIMIT 1 [ RunTime:0.000439s ]
+[ sql ] [ SQL ] UPDATE `easy_pay_order`  SET `realmoney`=0.12,`rate`='97'  WHERE  `id` = 1755 [ RunTime:0.003738s ]
+[ sql ] [ SQL ] UPDATE `easy_pay_order`  SET `realmoney`=0.12,`rate`='97'  WHERE  `id` = 1755 [ RunTime:0.002856s ]
+[ sql ] [ SQL ] update easy_user set money=money+0.12 where id='2' [ RunTime:0.003631s ]
+[ sql ] [ SQL ] UPDATE `easy_pay_order`  SET `return_url_b`='http://pays.lvkeyl.top/api/Pay/verify_return?money=0.12&name=%E3%80%90%E6%BC%AB%E5%AE%A2%E6%A0%88%E6%BC%AB%E7%94%BB%E7%A0%B4%E8%A7%A3%E7%89%88%E3%80%91--%E5%85%8D%E8%B4%B9%E9%80%81&out_trade_no=2020021023575416454&pid=304727&trade_no=2020021023575595931&trade_status=TRADE_SUCCESS&type=wxpay&sign=f881d9e1079f15b7e29dfaf0e5be1b8c&sign_type=MD5'  WHERE  `id` = 1755 [ RunTime:0.004240s ]
+[ sql ] [ SQL ] DELETE FROM `easy_pay_order`    WHERE  `out_trade_no` = '2020021023575416454'  AND `status` = 0 [ RunTime:0.000321s ]
+---------------------------------------------------------------
+[ 2020-02-10T23:59:51+08:00 ] 111.182.84.27 GET azf.520818.cn/api/Pay/submit?money=8.79&name=%E3%80%90%E7%A8%B3%E5%AE%9A20%E5%B9%B4%E3%80%91%E7%90%86%E8%AE%BA%E6%B0%B8%E4%B9%85QQ%E9%BB%84%E9%92%BB-%E7%A5%9E%E5%8D%A1%E5%BC%80%E9%80%9A%EF%BC%88%E8%B4%A8%E4%BF%9D60%E5%A4%A9%EF%BC%8C%E6%8E%89%E4%BA%8620%E5%80%8D%E9%80%80%E6%AC%BE%EF%BC%89&notify_url=http%3A%2F%2Fht.321zf.cn%2Fapi%2FSb%2Fverify_notify&out_trade_no=2020021023595013275&pid=2&return_url=http%3A%2F%2Fht.321zf.cn%2Fapi%2FSb%2Fverify_return&sitename=EasyPay&type=wxpay&sign=1755704a71dcba336040fda2c8ccd42b&sign_type=MD5
+[ sql ] [ DB ] CONNECT:[ UseTime:0.000638s ] mysql:host=127.0.0.1;dbname=www_520818_cn;charset=utf8
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_user` [ RunTime:0.001159s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_user` WHERE  `api_id` = 2 LIMIT 1 [ RunTime:0.000539s ]
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_pay_way` [ RunTime:0.000731s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_way` WHERE  `status` = 1  AND `type` = 'wxpay' ORDER BY `id` ASC [ RunTime:0.000281s ]
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_pay_order` [ RunTime:0.000753s ]
+[ sql ] [ SQL ] SELECT `way` FROM `easy_pay_order` WHERE  `type` = 'wxpay' ORDER BY `id` DESC LIMIT 1 [ RunTime:0.000230s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_way` WHERE  `status` = 1  AND `type` = 'wxpay'  AND `id` > 1 ORDER BY `id` ASC LIMIT 1 [ RunTime:0.000282s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `out_trade_no` = '2020021023595013275'  AND `status` = 1 LIMIT 1 [ RunTime:0.000354s ]
+[ sql ] [ SQL ] INSERT INTO `easy_pay_order` (`trade_no` , `out_trade_no` , `notify_url` , `return_url` , `type` , `type_b` , `uid` , `title` , `money` , `realmoney` , `config` , `charge` , `domain` , `ip` , `status` , `freeze` , `rate` , `way` , `buyer` , `createtime` , `updatetime`) VALUES ('2020021023595137473' , '2020021023595013275' , 'http://ht.321zf.cn/api/Sb/verify_notify' , 'http://ht.321zf.cn/api/Sb/verify_return' , 'wxpay' , 'easy' , 3 , '【稳定20年】理论永久QQ黄钻-神卡开通（质保60天，掉了20倍退款）' , 8.79 , 0 , '' , 0 , 'ht.321zf.cn' , '111.182.84.27' , 0 , 0 , '100' , 1 , '【稳定20年】理论永久QQ黄钻-神卡开通（质保60天，掉了20倍退款）' , 1581350391 , 0) [ RunTime:0.003773s ]
+---------------------------------------------------------------
+[ 2020-02-10T23:59:52+08:00 ] 125.89.225.152 GET azf.520818.cn/api/Pay/verify_return?money=0.12&name=%E3%80%90%E6%BC%AB%E5%AE%A2%E6%A0%88%E6%BC%AB%E7%94%BB%E7%A0%B4%E8%A7%A3%E7%89%88%E3%80%91--%E5%85%8D%E8%B4%B9%E9%80%81&out_trade_no=2020021023575595931&pid=1581678066&trade_no=2020021023575632836&trade_status=TRADE_SUCCESS&type=wxpay&sign=9f2618464aa32787828e9de41169f4f8&sign_type=MD5
+[ sql ] [ DB ] CONNECT:[ UseTime:0.000638s ] mysql:host=127.0.0.1;dbname=www_520818_cn;charset=utf8
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_pay_order` [ RunTime:0.000971s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `trade_no` = '2020021023575595931' LIMIT 1 [ RunTime:0.000373s ]
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_user` [ RunTime:0.000948s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_user` WHERE  `id` = 2 LIMIT 1 [ RunTime:0.000424s ]
+---------------------------------------------------------------
+[ 2020-02-10T23:59:52+08:00 ] 61.151.178.236 GET azf.520818.cn/api/Pay/verify_return?money=0.76&name=%E7%89%B9%E4%BB%B7%E8%AF%B4%E8%AF%B4%E8%B5%9E+-+1000%E4%B8%AA&out_trade_no=2020021023580426231&pid=1581678066&trade_no=2020021023580573077&trade_status=TRADE_SUCCESS&type=wxpay&sign=949a562c826ef65e60d213949ac233e4&sign_type=MD5
+[ sql ] [ DB ] CONNECT:[ UseTime:0.000678s ] mysql:host=127.0.0.1;dbname=www_520818_cn;charset=utf8
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_pay_order` [ RunTime:0.000976s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `trade_no` = '2020021023580426231' LIMIT 1 [ RunTime:0.000387s ]
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_user` [ RunTime:0.001150s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_user` WHERE  `id` = 3 LIMIT 1 [ RunTime:0.000437s ]
+---------------------------------------------------------------
+[ 2020-02-10T23:59:52+08:00 ] 113.96.14.15 GET azf.520818.cn/api/Pay/verify_return?money=0.68&name=%E7%A7%92%E5%88%B7%E6%8B%BC%E5%A4%9A%E5%A4%9A%E6%8B%86%E7%BA%A2%E5%8C%85%E3%80%90%E5%8F%AF%E5%80%8D%E6%8B%8D%E3%80%91%E6%95%B0%E9%87%8F%3A10&out_trade_no=2020021023590735247&pid=1581678066&trade_no=2020021023590811272&trade_status=TRADE_SUCCESS&type=wxpay&sign=472e68b634552f803ffcd8621c5fe19f&sign_type=MD5
+[ sql ] [ DB ] CONNECT:[ UseTime:0.000716s ] mysql:host=127.0.0.1;dbname=www_520818_cn;charset=utf8
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_pay_order` [ RunTime:0.000986s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `trade_no` = '2020021023590735247' LIMIT 1 [ RunTime:0.000396s ]
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_user` [ RunTime:0.000991s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_user` WHERE  `id` = 3 LIMIT 1 [ RunTime:0.000407s ]
+---------------------------------------------------------------
+[ 2020-02-10T23:59:53+08:00 ] 110.186.88.95 GET azf.520818.cn/api/Pay/submit?money=1&name=%E7%BD%91%E9%A1%B5%E6%B0%B8%E4%B9%85%E4%BF%9D%E5%AD%98&notify_url=http%3A%2F%2Fpays.lvkeyl.top%2Fapi%2FPay%2Fverify_notify&out_trade_no=2020021023595217774&pid=304727&return_url=http%3A%2F%2Fpays.lvkeyl.top%2Fapi%2FPay%2Fverify_return&sitename=EasyPay&type=wxpay&sign=d51d24b6e4ac3bfe40d3cf32ea2932c8&sign_type=MD5
+[ sql ] [ DB ] CONNECT:[ UseTime:0.000648s ] mysql:host=127.0.0.1;dbname=www_520818_cn;charset=utf8
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_user` [ RunTime:0.001126s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_user` WHERE  `api_id` = 304727 LIMIT 1 [ RunTime:0.000533s ]
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_pay_way` [ RunTime:0.000728s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_way` WHERE  `status` = 1  AND `type` = 'wxpay' ORDER BY `id` ASC [ RunTime:0.000280s ]
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_pay_order` [ RunTime:0.000748s ]
+[ sql ] [ SQL ] SELECT `way` FROM `easy_pay_order` WHERE  `type` = 'wxpay' ORDER BY `id` DESC LIMIT 1 [ RunTime:0.000226s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_way` WHERE  `status` = 1  AND `type` = 'wxpay'  AND `id` > 1 ORDER BY `id` ASC LIMIT 1 [ RunTime:0.000275s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `out_trade_no` = '2020021023595217774'  AND `status` = 1 LIMIT 1 [ RunTime:0.000355s ]
+[ sql ] [ SQL ] INSERT INTO `easy_pay_order` (`trade_no` , `out_trade_no` , `notify_url` , `return_url` , `type` , `type_b` , `uid` , `title` , `money` , `realmoney` , `config` , `charge` , `domain` , `ip` , `status` , `freeze` , `rate` , `way` , `buyer` , `createtime` , `updatetime`) VALUES ('2020021023595336433' , '2020021023595217774' , 'http://pays.lvkeyl.top/api/Pay/verify_notify' , 'http://pays.lvkeyl.top/api/Pay/verify_return' , 'wxpay' , 'easy' , 2 , '网页永久保存' , 1 , 0 , '' , 0 , 'pays.lvkeyl.top' , '110.186.88.95' , 0 , 0 , '100' , 1 , '网页永久保存' , 1581350393 , 0) [ RunTime:0.004682s ]
+---------------------------------------------------------------
+[ 2020-02-10T23:59:53+08:00 ] 121.27.239.254 GET azf.520818.cn/index/user/order?page=3
+[ sql ] [ DB ] CONNECT:[ UseTime:0.000655s ] mysql:host=127.0.0.1;dbname=www_520818_cn;charset=utf8
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_user_token` [ RunTime:0.000853s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_user_token` WHERE  `token` = 'fdfc6d444b028d168f0601194dd7c247fce874b8' LIMIT 1 [ RunTime:0.000277s ]
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_user` [ RunTime:0.001004s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_user` WHERE  `id` = 2 LIMIT 1 [ RunTime:0.000471s ]
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_pay_order` [ RunTime:0.000790s ]
+[ sql ] [ SQL ] SELECT COUNT(*) AS tp_count FROM `easy_pay_order` WHERE  `uid` = 2 LIMIT 1 [ RunTime:0.000446s ]
+[ sql ] [ SQL ] SELECT SUM(money) AS tp_sum FROM `easy_pay_order` WHERE  `uid` = 2  AND `status` = 1 LIMIT 1 [ RunTime:0.000873s ]
+[ sql ] [ SQL ] SELECT COUNT(*) AS tp_count FROM `easy_pay_order` WHERE  `uid` = 2  AND `createtime` BETWEEN 1573315200 AND 1581350400 LIMIT 1 [ RunTime:0.001081s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `uid` = 2  AND `createtime` BETWEEN 1573315200 AND 1581350400 ORDER BY `id` DESC LIMIT 30,15 [ RunTime:0.000438s ]
+[ sql ] [ SQL ] SELECT COUNT(*) AS tp_count FROM `easy_pay_order` WHERE  `uid` = 2  AND `createtime` BETWEEN 1573315200 AND 1581350400 LIMIT 1 [ RunTime:0.001010s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `id` = 1730  AND `status` = 1  AND `type` = 'wxpay' LIMIT 1 [ RunTime:0.000290s ]
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_pay_way` [ RunTime:0.000677s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_way` WHERE  `id` = 1 LIMIT 1 [ RunTime:0.000232s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `id` = 1729  AND `status` = 1  AND `type` = 'wxpay' LIMIT 1 [ RunTime:0.000274s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_way` WHERE  `id` = 1 LIMIT 1 [ RunTime:0.000226s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `id` = 1728  AND `status` = 1  AND `type` = 'wxpay' LIMIT 1 [ RunTime:0.000272s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_way` WHERE  `id` = 1 LIMIT 1 [ RunTime:0.000214s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `id` = 1724  AND `status` = 1  AND `type` = 'wxpay' LIMIT 1 [ RunTime:0.000289s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_way` WHERE  `id` = 1 LIMIT 1 [ RunTime:0.000218s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `id` = 1721  AND `status` = 1  AND `type` = 'wxpay' LIMIT 1 [ RunTime:0.000395s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_way` WHERE  `id` = 1 LIMIT 1 [ RunTime:0.000225s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `id` = 1719  AND `status` = 1  AND `type` = 'wxpay' LIMIT 1 [ RunTime:0.000289s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_way` WHERE  `id` = 1 LIMIT 1 [ RunTime:0.000214s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `id` = 1718  AND `status` = 1  AND `type` = 'wxpay' LIMIT 1 [ RunTime:0.000278s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_way` WHERE  `id` = 1 LIMIT 1 [ RunTime:0.000214s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_order` WHERE  `id` = 1716  AND `status` = 1  AND `type` = 'wxpay' LIMIT 1 [ RunTime:0.000279s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_pay_way` WHERE  `id` = 1 LIMIT 1 [ RunTime:0.000228s ]
+---------------------------------------------------------------
+[ 2020-02-10T23:59:54+08:00 ] 121.27.239.254 GET azf.520818.cn/index/user/zzt
+[ sql ] [ DB ] CONNECT:[ UseTime:0.000596s ] mysql:host=127.0.0.1;dbname=www_520818_cn;charset=utf8
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_user_token` [ RunTime:0.000825s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_user_token` WHERE  `token` = 'fdfc6d444b028d168f0601194dd7c247fce874b8' LIMIT 1 [ RunTime:0.000279s ]
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_user` [ RunTime:0.000995s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_user` WHERE  `id` = 2 LIMIT 1 [ RunTime:0.000483s ]
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_pay_order` [ RunTime:0.000771s ]
+[ sql ] [ SQL ] SELECT COUNT(*) AS tp_count FROM `easy_pay_order` WHERE  `uid` = 2 LIMIT 1 [ RunTime:0.000436s ]
+[ sql ] [ SQL ] SELECT SUM(money) AS tp_sum FROM `easy_pay_order` WHERE  `uid` = 2  AND `status` = 1 LIMIT 1 [ RunTime:0.000858s ]
+[ sql ] [ SQL ] SELECT SUM(money) AS tp_sum FROM `easy_pay_order` WHERE  `uid` = 2  AND `status` = 1  AND `createtime` BETWEEN 1580831999 AND 1580918399 LIMIT 1 [ RunTime:0.000307s ]
+[ sql ] [ SQL ] SELECT COUNT(*) AS tp_count FROM `easy_pay_order` WHERE  `uid` = 2  AND `status` = 1  AND `createtime` BETWEEN 1580831999 AND 1580918399 LIMIT 1 [ RunTime:0.000282s ]
+[ sql ] [ SQL ] SELECT SUM(money) AS tp_sum FROM `easy_pay_order` WHERE  `uid` = 2  AND `status` = 1  AND `createtime` BETWEEN 1580918399 AND 1581004799 LIMIT 1 [ RunTime:0.000270s ]
+[ sql ] [ SQL ] SELECT COUNT(*) AS tp_count FROM `easy_pay_order` WHERE  `uid` = 2  AND `status` = 1  AND `createtime` BETWEEN 1580918399 AND 1581004799 LIMIT 1 [ RunTime:0.000282s ]
+[ sql ] [ SQL ] SELECT SUM(money) AS tp_sum FROM `easy_pay_order` WHERE  `uid` = 2  AND `status` = 1  AND `createtime` BETWEEN 1581004799 AND 1581091199 LIMIT 1 [ RunTime:0.000268s ]
+[ sql ] [ SQL ] SELECT COUNT(*) AS tp_count FROM `easy_pay_order` WHERE  `uid` = 2  AND `status` = 1  AND `createtime` BETWEEN 1581004799 AND 1581091199 LIMIT 1 [ RunTime:0.000273s ]
+[ sql ] [ SQL ] SELECT SUM(money) AS tp_sum FROM `easy_pay_order` WHERE  `uid` = 2  AND `status` = 1  AND `createtime` BETWEEN 1581091199 AND 1581177599 LIMIT 1 [ RunTime:0.000266s ]
+[ sql ] [ SQL ] SELECT COUNT(*) AS tp_count FROM `easy_pay_order` WHERE  `uid` = 2  AND `status` = 1  AND `createtime` BETWEEN 1581091199 AND 1581177599 LIMIT 1 [ RunTime:0.000295s ]
+[ sql ] [ SQL ] SELECT SUM(money) AS tp_sum FROM `easy_pay_order` WHERE  `uid` = 2  AND `status` = 1  AND `createtime` BETWEEN 1581177599 AND 1581263999 LIMIT 1 [ RunTime:0.000283s ]
+[ sql ] [ SQL ] SELECT COUNT(*) AS tp_count FROM `easy_pay_order` WHERE  `uid` = 2  AND `status` = 1  AND `createtime` BETWEEN 1581177599 AND 1581263999 LIMIT 1 [ RunTime:0.000263s ]
+[ sql ] [ SQL ] SELECT SUM(money) AS tp_sum FROM `easy_pay_order` WHERE  `uid` = 2  AND `status` = 1  AND `createtime` BETWEEN 1581263999 AND 1581350399 LIMIT 1 [ RunTime:0.001010s ]
+[ sql ] [ SQL ] SELECT COUNT(*) AS tp_count FROM `easy_pay_order` WHERE  `uid` = 2  AND `status` = 1  AND `createtime` BETWEEN 1581263999 AND 1581350399 LIMIT 1 [ RunTime:0.000466s ]
+---------------------------------------------------------------
+[ 2020-02-10T23:59:54+08:00 ] 121.27.239.254 GET azf.520818.cn/index/ajax/lang?callback=define&controllername=user&v=2020
+[ sql ] [ DB ] CONNECT:[ UseTime:0.000697s ] mysql:host=127.0.0.1;dbname=www_520818_cn;charset=utf8
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_user_token` [ RunTime:0.000811s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_user_token` WHERE  `token` = 'fdfc6d444b028d168f0601194dd7c247fce874b8' LIMIT 1 [ RunTime:0.000278s ]
+[ sql ] [ SQL ] SHOW COLUMNS FROM `easy_user` [ RunTime:0.002399s ]
+[ sql ] [ SQL ] SELECT * FROM `easy_user` WHERE  `id` = 2 LIMIT 1 [ RunTime:0.000477s ]

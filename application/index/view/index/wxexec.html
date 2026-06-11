@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>微信绑定</title>
+    <script type="text/javascript">
+        var require = {
+            config:  {$config|json_encode}
+        };
+    </script>
+    <link rel="stylesheet" href="/assets/wxexec/css/lsy.min.css">
+    <link rel="stylesheet" href="/assets/wxexec/css/lsy_mobile.min.css">
+    <link rel="stylesheet" href="/assets/wxexec/css/animate.min.css">
+    <link rel="stylesheet" href="/assets/wxexec/css/toastr.css">
+    <link href="//lib.baomitu.com/layer/2.3/skin/layer.css" rel="stylesheet" type="text/css" />
+    <script src="/assets/user/js/jquery.min.js" type="text/javascript"></script>
+    {include file="common/script" /}
+</head>
+<body style="background:#5449d2">
+  <br>
+<div class="container">
+    {if condition="$user"}
+    <div class="login_title"><h3><font style="font-size:36px;">☺</font>已绑定微信</h3>
+    <div class="login_form">
+      <form id="weixin-form" class="" role="form" data-toggle="validator" method="POST" action="">
+        <input type="hidden" name="action" value="changeweixin">
+        <input type="text" name="mobile" id="mobile" value="" autocomplete="off" placeholder="您的手机号" data-rule="required;mobile;">
+
+        <div class="yzm_box animated fadeInRight" style="">
+          <input type="text" name="captcha" autocomplete="off" id="captcha" placeholder="{:__('手机验证码')}" class="yzm" data-rule="required;length(4);integer[+];remote({:url('api/validate/check_sms_correct')}, event=changeweixin, mobile:#mobile, captcha:#captcha)">
+          <a href="" class="btn-captcha yzm_btn" data-url="{:url('api/sms/send')}" data-type="mobile" data-event="changeweixin">发送验证码</a>
+        <span class="msg-box n-right" for="captcha"></span>
+        </div>
+        <div class="clear"></div>
+        <button type="submit" id="btnLogin" style="margin: 20px auto 0 auto;background-color: #ff9600;">解 绑</button>
+      </form>
+    </div>
+    {else /}
+    <div class="login_title"><h3><font style="font-size:28px;">☹</font> 未绑定微信</h3>
+    <div class="login_form">
+      <form id="weixin-form" class="" role="form" data-toggle="validator" method="POST" action="">
+        <input type="hidden" name="action" value="weixin">
+        <input type="text" name="mobile" id="mobile" value="" autocomplete="off" placeholder="您的手机号" data-rule="required;mobile;">
+
+        <div class="yzm_box animated fadeInRight" style="">
+          <input type="text" name="captcha" autocomplete="off" id="captcha" placeholder="{:__('手机验证码')}" class="yzm" data-rule="required;length(4);integer[+];remote({:url('api/validate/check_sms_correct')}, event=weixin, mobile:#mobile, captcha:#captcha)">
+          <a href="" class="btn-captcha yzm_btn" data-url="{:url('api/sms/send')}" data-type="mobile" data-event="weixin">发送验证码</a>
+        <span class="msg-box n-right" for="captcha"></span>
+        </div>
+        <div class="clear"></div>
+        <button type="submit" id="btnLogin" style="margin: 20px auto 0 auto;">绑 定</button>
+      </form>
+    </div>
+    {/if}
+</body>
+</html>

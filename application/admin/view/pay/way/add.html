@@ -1,0 +1,93 @@
+<form id="add-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">通道:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div class="radio">
+            {foreach name="typeList" item="vo"}
+            <label for="row[type]-{$key}"><input id="row[type]-{$key}" name="row[type]" type="radio" value="{$key}" {in name="key" value="qqpay"}checked{/in} /> {$vo}</label> 
+            {/foreach}
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">类型:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div class="radio">
+            <label for="row[config][type]-auth"><input id="row[config][type]-auth" name="row[config][type]" type="radio" value="auth" checked="checked"/> 官方通道</label> 
+            {if defined('EASY_PAY') && EASY_PAY}
+            <label for="row[config][type]-easy"><input id="row[config][type]-easy" name="row[config][type]" type="radio" value="easy" /> 易支付</label>
+            {/if} 
+            {if defined('XUNFEI_PAY') && XUNFEI_PAY}
+            <label for="row[config][type]-mayi"><input id="row[config][type]-mayi" name="row[config][type]" type="radio" value="mayi" /> 讯飞支付</label> 
+            {/if} 
+            {if defined('HZ_PAY') && HZ_PAY}
+            <label for="row[config][type]-hz"><input id="row[config][type]-hz" name="row[config][type]" type="radio" value="hz" /> 互众支付</label> 
+            {/if} 
+            {if defined('YC_PAY') && YC_PAY}
+            <label for="row[config][type]-yc"><input id="row[config][type]-yc" name="row[config][type]" type="radio" value="yc" /> 优畅支付</label> 
+            {/if} 
+              {if defined('QQDO_PAY') && QQDO_PAY}
+            <label for="row[config][type]-qqdo"><input id="row[config][type]-qqdo" name="row[config][type]" type="radio" value="qqdo" /> QQD0</label> 
+            {/if} 
+            <label for="row[config][type]-xw"><input id="row[config][type]-xw" name="row[config][type]" type="radio" value="xw" /> 小微</label> 
+             <label for="row[config][type]-adapay"><input id="row[config][type]-adapay" name="row[config][type]" type="radio" value="adapay" /> adapay</label> 
+                  <label for="row[config][type]-ppt"><input id="row[config][type]-ppt" name="row[config][type]" type="radio" value="ppt" /> ppt</label> 
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Title')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-title" data-rule="required" class="form-control" name="row[title]" type="text">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Max')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-max" data-rule="required" class="form-control" name="row[max]" type="text" value="5000">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Min')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-min" data-rule="required" class="form-control" name="row[min]" type="text" value="0.01">
+        </div>
+    </div>
+    <hr>
+    <div class="config">
+        
+    </div>
+    <div class="wx_pem" style="display: none">
+        <div class="form-group">
+            <label class="control-label col-xs-12 col-sm-2">{:__('Cert证书Pem')}:</label>
+            <div class="col-xs-12 col-sm-8">
+                <div class="input-group">
+                    <input id="c-apiclient_cert" data-rule="" class="form-control" size="50" name="row[config][apiclient_cert]" type="text" value="">
+                    <div class="input-group-addon no-border no-padding">
+                        <span><button type="button" id="plupload-apiclient_cert" class="btn btn-danger plupload" data-input-id="c-apiclient_cert" data-mimetype="pem" data-multiple="false" data-preview-id="p-apiclient_cert"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                    </div>
+                    <span class="msg-box n-right" for="c-apiclient_cert"></span>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-xs-12 col-sm-2">{:__('Key证书Pem')}:</label>
+            <div class="col-xs-12 col-sm-8">
+                <div class="input-group">
+                    <input id="c-apiclient_key" data-rule="" class="form-control" size="50" name="row[config][apiclient_key]" type="text" value="">
+                    <div class="input-group-addon no-border no-padding">
+                        <span><button type="button" id="plupload-apiclient_key" class="btn btn-danger plupload" data-input-id="c-apiclient_key" data-mimetype="pem" data-multiple="false" data-preview-id="p-apiclient_key"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                    </div>
+                    <span class="msg-box n-right" for="c-apiclient_key"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-success btn-embossed disabled">{:__('OK')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>
